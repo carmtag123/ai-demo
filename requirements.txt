@@ -1,0 +1,4 @@
+ttkbootstrap
+pyyaml
+nemoguardrails[cel]==0.25.0
+llamafirewall==1.0.3

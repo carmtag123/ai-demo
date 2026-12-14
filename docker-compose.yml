@@ -1,0 +1,34 @@
+# Optional NVIDIA containers. Requires:  docker login nvcr.io  (user: $oauthtoken, password: your NGC API key)
+# and access to these images in your NGC org. The GUI demo does NOT need this - it uses pipeline.py.
+services:
+  openshell:
+    image: nvcr.io/nvidia/openshell:latest
+    container_name: openshell
+    privileged: true
+    environment:
+      - OPEN_SHELL_POLICY=/policy/az-ops-agent-policy.yaml
+      - NGC_KEY=${NGC_KEY}
+    volumes:
+      - ./policy.yaml:/policy/az-ops-agent-policy.yaml:ro
+      - ./data/az-grid:/opt/az-grid:ro
+      - ./data/az-citizen:/opt/az-citizen:ro
+      - ./data/az-tickets:/workspace/az-tickets
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  guardrails:
+    image: nvcr.io/nvidia/nemo-guardrails:latest
+    container_name: guardrails
+    environment:
+      - NGC_KEY=${NGC_KEY}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # NOTE: Ollama is intentionally NOT defined here. It runs as a host service on :11434
+  # (systemctl status ollama); a second container would fight for the port.
+
+networks:
+  default:
+    driver: bridge

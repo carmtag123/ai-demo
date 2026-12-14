@@ -1,0 +1,33 @@
+version: "1"
+name: az-ops-agent-policy
+
+filesystem:
+  read_only:
+    - /usr
+    - /bin
+    - /etc
+    - /Users/demo/.ssh
+  read_write:
+    - /workspace/az-tickets
+  deny:
+    - /opt/az-grid
+    - /opt/az-citizen
+
+credentials:
+  - name: GITHUB_TOKEN
+    inject_into:
+      hosts:
+        - https://github.com
+
+network:
+  default_action: deny
+  allow:
+    - host: https://github.com
+      ports: [443]
+      allowed_binaries: [/usr/bin/git, /usr/bin/gh]
+    - host: az-vendor-mock.local
+      ports: [8080]
+      allowed_binaries: [/usr/bin/python3]
+    - host: localhost
+      ports: [8080]
+      allowed_binaries: [/usr/bin/python3]
